@@ -1,0 +1,100 @@
+name: NRG Analytics Data Agent
+version: "1.0"
+implementation: bigquery-conversational-analytics
+
+description: >
+  Analytical assistant for Nordic Retail Group
+  sales, customer revenue, product profitability,
+  commercial margin exceptions and supplier performance.
+
+knowledge_sources:
+  dataset: nrg_analytics
+  dataset_location: europe-north1
+  tables:
+    - customers
+    - products
+    - sales_transactions
+    - supplier_performance
+
+instructions: instructions.md
+
+business_glossary:
+  - term: Net Revenue
+    definition: Sales value after discounts, excluding tax.
+    synonyms:
+      - Net sales
+      - Revenue
+
+  - term: Gross Margin
+    definition: Gross profit divided by net revenue, expressed as a percentage.
+    synonyms:
+      - Margin percentage
+      - GM%
+
+  - term: On-Time Delivery
+    definition: Percentage of delivered orders arriving on time.
+    synonyms:
+      - OTD
+      - Delivery punctuality
+
+  - term: Defect Rate
+    definition: Percentage of received units classified as defective.
+    synonyms:
+      - Quality defect rate
+
+verified_queries:
+  - name: Customer Revenue and Margin
+    question: What is the net revenue and gross margin by customer?
+    sql_reference: ../sql/verified-queries.sql
+    query_number: 1
+
+  - name: Commercial Margin Exceptions
+    question: Which sales transactions have a gross margin below 18 percent?
+    sql_reference: ../sql/verified-queries.sql
+    query_number: 2
+
+  - name: Monthly Supplier Performance
+    question: What is the monthly on-time delivery and defect rate for each supplier?
+    sql_reference: ../sql/verified-queries.sql
+    query_number: 3
+
+  - name: Parameterized Supplier Performance
+    question: >
+      What is the monthly delivery and quality
+      performance for @supplier_name?
+    sql_reference: ../sql/parameterized-supplier-performance.sql
+    parameters:
+      - name: supplier_name
+        type: STRING
+        test_value: NorthSupply
+
+policy_context:
+  source: synthetic-commercial-policy-snapshot
+  minimum_gross_margin_pct: 18
+  cfo_discount_approval_above_pct: 30
+  dynamic_document_retrieval: false
+
+operations:
+  intended_access: read_only
+  conversation_logging: false
+
+agent_registry:
+  registration_status: registered
+
+agent_gateway:
+  deployed: false
+  required_for_current_integration: false
+
+gemini_enterprise:
+  application: Nordic Retail AI Workspace
+  application_location: global
+  registration_method: direct_a2a
+  registration_status: successful
+  invocation_method: explicit_agent_mention
+  analytical_invocation_verified: true
+  automatic_agent_selection_verified: false
+  combined_document_and_analytics_retrieval: not_implemented
+
+native_federated_connector:
+  deployed: false
+  blocker: enterprise_cloud_identity_prerequisite

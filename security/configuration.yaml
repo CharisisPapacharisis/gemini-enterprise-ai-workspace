@@ -1,0 +1,103 @@
+version: "1.0"
+
+application:
+  name: Nordic Retail AI Workspace
+  location: global
+
+identity:
+  current_identity: personal_google_account
+  enterprise_identity_configured: false
+  workforce_identity_federation: false
+  distinct_employee_identities_tested: false
+
+authorization:
+  granular_application_iam: not_deployed
+  granular_data_store_iam: not_deployed
+  document_acl_enforcement: false
+  document_acl_reference: examples/document-acl-metadata.jsonl
+
+data_protection:
+  cloud_storage:
+    uniform_bucket_level_access: true
+    public_access_prevention: enforced
+
+  enterprise_data_store:
+    name: NRG General Enterprise Knowledge
+    document_count: 24
+    restricted_document_excluded: FIN-002
+
+  bigquery:
+    dataset: nrg_analytics
+    location: europe-north1
+    intended_dataset_role: roles/bigquery.dataViewer
+    intended_project_role: roles/bigquery.jobUser
+    independent_least_privilege_validation: false
+
+agent_governance:
+  employee_agent_creation: true
+  administrative_sharing_approval: required
+  cross_domain_sharing: disabled
+
+skill_governance:
+  enabled: true
+  administrative_sharing_approval: required
+  administrative_suspension: supported
+
+workflow_governance:
+  human_approval: true
+  workflow: NRG Supplier Renewal Workflow
+  approval_scope: analytical_report_review
+  downstream_business_authorization: not_implemented
+
+model_armor:
+  enabled: true
+  location: eu
+  infrastructure_management: terraform
+
+  input_template:
+    name: nrg-input-screening
+    enforcement: inspect_and_block
+    prompt_injection_and_jailbreak: medium_and_above
+    sensitive_data_protection: enabled
+    malicious_uri_detection: enabled
+    detailed_template_logging: false
+
+  output_template:
+    name: nrg-output-screening
+    enforcement: inspect_and_block
+    prompt_injection_and_jailbreak: disabled
+    sensitive_data_protection: enabled
+    malicious_uri_detection: enabled
+    responsible_ai:
+      hate_speech: high
+      harassment: high
+      dangerous_content: medium_and_above
+      sexually_explicit_content: medium_and_above
+    detailed_template_logging: false
+
+  failure_mode: fail_closed
+
+  coverage:
+    core_assistant: supported
+    google_managed_agents: supported
+    employee_created_workflow_builder_agents: supported
+    external_a2a_agents: not_covered
+    external_adk_agents: not_covered
+
+observability:
+  implementation_status: outside_poc_scope
+  core_assistant_instrumentation: not_validated
+  sensitive_prompt_response_logging: not_validated
+  audit_log_validation: not_performed
+  distributed_trace_validation: not_performed
+
+encryption:
+  customer_managed_encryption_keys: not_deployed
+
+network_security:
+  vpc_service_controls: not_deployed
+  agent_gateway: not_deployed
+
+deployment:
+  terraform_directory: terraform/
+  application_configuration: manual

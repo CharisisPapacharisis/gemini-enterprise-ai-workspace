@@ -1,0 +1,26 @@
+document_id,department,filename,classification,owner,version
+CORP-001,Corporate,company-overview.pdf,Internal,Executive Management,1.0
+CORP-002,Corporate,organizational-structure.pdf,Internal,Executive Management,1.0
+CORP-003,Corporate,business-strategy-2027.pdf,Confidential,Executive Management,1.0
+HR-001,HR,employee-handbook-sweden.pdf,Internal,Human Resources,1.0
+HR-002,HR,employee-handbook-germany.pdf,Internal,Human Resources,1.0
+HR-003,HR,annual-leave-policy.pdf,Internal,Human Resources,1.0
+HR-004,HR,travel-expenses-policy.pdf,Internal,Human Resources,1.0
+HR-005,HR,remote-working-policy.pdf,Internal,Human Resources,1.0
+HR-006,HR,employee-onboarding-guide.pdf,Internal,Human Resources,1.0
+SALES-001,Sales,product-portfolio.pdf,Internal,Sales and Commercial,1.0
+SALES-002,Sales,pricing-discount-policy.pdf,Confidential,Sales and Commercial,1.0
+SALES-003,Sales,sales-methodology.pdf,Internal,Sales and Commercial,1.0
+SALES-004,Sales,proposal-guidelines.pdf,Internal,Sales and Commercial,1.0
+SALES-005,Sales,customer-arctic-stores.pdf,Confidential,Sales and Commercial,1.0
+SALES-006,Sales,customer-baltic-commerce.pdf,Confidential,Sales and Commercial,1.0
+SALES-007,Sales,customer-alpine-retail.pdf,Confidential,Sales and Commercial,1.0
+PROC-001,Procurement,supplier-onboarding-policy.pdf,Internal,Procurement,1.0
+PROC-002,Procurement,supplier-risk-framework.pdf,Internal,Procurement,1.0
+PROC-003,Procurement,contract-northsupply.pdf,Confidential,Procurement,1.0
+PROC-004,Procurement,contract-baltic-logistics.pdf,Confidential,Procurement,1.0
+PROC-005,Procurement,supplier-evaluation-report.pdf,Confidential,Procurement,1.0
+FIN-001,Finance,expense-approval-matrix.pdf,Internal,Finance and Legal,1.0
+FIN-002,Finance,departmental-budgets-2027.pdf,Restricted,Finance and Legal,1.0
+SEC-001,IT Security,ai-acceptable-use-policy.pdf,Internal,IT Data and Security,1.0
+SEC-002,IT Security,data-classification-policy.pdf,Internal,IT Data and Security,1.0

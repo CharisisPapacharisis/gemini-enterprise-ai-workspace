@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "supplier_name": {
+      "type": "string"
+    },
+    "weighted_score": {
+      "type": ["number", "null"]
+    },
+    "risk_classification": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MODERATE",
+        "HIGH",
+        "CRITICAL",
+        "UNKNOWN"
+      ]
+    },
+    "assessment_valid": {
+      "type": "boolean"
+    },
+    "calculation_summary": {
+      "type": "string"
+    },
+    "validation_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "supplier_name",
+    "weighted_score",
+    "risk_classification",
+    "assessment_valid",
+    "calculation_summary",
+    "validation_issues"
+  ]
+}

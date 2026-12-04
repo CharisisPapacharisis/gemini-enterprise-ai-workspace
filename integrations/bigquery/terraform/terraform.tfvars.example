@@ -1,0 +1,6 @@
+project_id = "YOUR_GCP_PROJECT_ID"
+
+region     = "europe-north1"
+dataset_id = "nrg_analytics"
+
+analyst_member = "user:YOUR_EMAIL_ADDRESS"

@@ -1,0 +1,4 @@
+
+{"id":"HR-001","jsonData":"{\"title\":\"Employee Handbook Sweden\",\"classification\":\"internal\"}","content":{"mimeType":"application/pdf","uri":"gs://YOUR_BUCKET/general/HR-001.pdf"},"acl_info":{"readers":[{"principals":[{"group_id":"all-employees@example.com"}]}]}}
+{"id":"SALES-002","jsonData":"{\"title\":\"Pricing and Discount Policy\",\"classification\":\"confidential\"}","content":{"mimeType":"application/pdf","uri":"gs://YOUR_BUCKET/general/SALES-002.pdf"},"acl_info":{"readers":[{"principals":[{"group_id":"sales@example.com"},{"group_id":"finance@example.com"}]}]}}
+{"id":"FIN-002","jsonData":"{\"title\":\"Departmental Budgets 2027\",\"classification\":\"restricted\"}","content":{"mimeType":"application/pdf","uri":"gs://YOUR_BUCKET/restricted/FIN-002.pdf"},"acl_info":{"readers":[{"principals":[{"group_id":"finance-leadership@example.com"}]}]}}

@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "properties": {
+    "supplier_name": {
+      "type": "string"
+    },
+    "annual_contract_value_eur": {
+      "type": ["number", "null"]
+    },
+    "expiration_date": {
+      "type": ["string", "null"]
+    },
+    "notice_deadline": {
+      "type": ["string", "null"]
+    },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "financial": {"type": ["number", "null"]},
+        "delivery": {"type": ["number", "null"]},
+        "quality": {"type": ["number", "null"]},
+        "compliance": {"type": ["number", "null"]},
+        "information_security": {"type": ["number", "null"]}
+      },
+      "required": [
+        "financial",
+        "delivery",
+        "quality",
+        "compliance",
+        "information_security"
+      ]
+    },
+    "weights": {
+      "type": "object",
+      "properties": {
+        "financial": {"type": ["number", "null"]},
+        "delivery": {"type": ["number", "null"]},
+        "quality": {"type": ["number", "null"]},
+        "compliance": {"type": ["number", "null"]},
+        "information_security": {"type": ["number", "null"]}
+      },
+      "required": [
+        "financial",
+        "delivery",
+        "quality",
+        "compliance",
+        "information_security"
+      ]
+    },
+    "risk_thresholds": {
+      "type": "object",
+      "properties": {
+        "low": {"type": ["number", "null"]},
+        "moderate": {"type": ["number", "null"]},
+        "high": {"type": ["number", "null"]},
+        "critical": {"type": ["number", "null"]}
+      },
+      "required": [
+        "low",
+        "moderate",
+        "high",
+        "critical"
+      ]
+    },
+    "performance_issues": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "required_approvals": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "sources": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "data_complete": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "supplier_name",
+    "annual_contract_value_eur",
+    "expiration_date",
+    "notice_deadline",
+    "scores",
+    "weights",
+    "risk_thresholds",
+    "performance_issues",
+    "required_approvals",
+    "sources",
+    "data_complete"
+  ]
+}

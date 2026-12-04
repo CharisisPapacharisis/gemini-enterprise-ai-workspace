@@ -1,0 +1,91 @@
+name: NRG Supplier Renewal Workflow
+version: "1.0"
+implementation: gemini-enterprise-workflow-builder
+
+trigger:
+  type: manual
+  inputs:
+    - name: supplier_name
+      type: string
+      required: true
+
+steps:
+  - id: retrieve_supplier_information
+    type: gemini_agent
+    model_family: flash
+    instructions: instructions/retrieve-supplier-information.md
+    inputs:
+      - trigger.supplier_name
+    data_sources:
+      - NRG General Enterprise Knowledge
+    output:
+      format: json
+      schema: schemas/supplier-information.json
+    next: assess_supplier_risk
+
+  - id: assess_supplier_risk
+    type: gemini_agent
+    model_family: pro
+    instructions: instructions/assess-supplier-risk.md
+    inputs:
+      - retrieve_supplier_information.output
+    data_sources: []
+    output:
+      format: json
+      schema: schemas/risk-assessment.json
+    next: validate_assessment
+
+  - id: validate_assessment
+    type: condition
+    variable: assess_supplier_risk.output.assessment_valid
+    operator: equals
+    value: true
+    on_true: route_supplier_risk
+    on_false: report_missing_information
+
+  - id: report_missing_information
+    type: gemini_agent
+    model_family: flash
+    instructions: instructions/report-missing-information.md
+    inputs:
+      - assess_supplier_risk.output
+    data_sources: []
+    output:
+      format: text
+
+  - id: route_supplier_risk
+    type: condition
+    logic: OR
+    conditions:
+      - variable: assess_supplier_risk.output.risk_classification
+        operator: equals
+        value: HIGH
+      - variable: assess_supplier_risk.output.risk_classification
+        operator: equals
+        value: CRITICAL
+    on_true: prepare_remediation_plan
+    on_false: prepare_renewal_recommendation
+
+  - id: prepare_remediation_plan
+    type: gemini_agent
+    model_family: pro
+    instructions: instructions/prepare-remediation-plan.md
+    inputs:
+      - retrieve_supplier_information.output
+      - assess_supplier_risk.output
+    data_sources:
+      - NRG General Enterprise Knowledge
+    output:
+      format: text
+
+  - id: prepare_renewal_recommendation
+    type: gemini_agent
+    model_family: pro
+    instructions: instructions/prepare-renewal-recommendation.md
+    inputs:
+      - retrieve_supplier_information.output
+      - assess_supplier_risk.output
+    data_sources:
+      - NRG General Enterprise Knowledge
+    output:
+      format: text
