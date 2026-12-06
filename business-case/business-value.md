@@ -1,92 +1,15 @@
+# Business Value and Adoption
 
-# Business Value and Adoption Strategy
+Use the proof of concept to identify tasks worth piloting. Measure how long each task takes today, define what a correct result looks like, and compare outcomes on the same tasks during the pilot.
 
-## Business Objectives
+| Use case | Pilot measure |
+|---|---|
+| HR policy support | Time to a correct answer supported by the applicable policy |
+| Sales proposal preparation | Review time and accuracy of discount and margin checks |
+| Supplier renewal assessment | Review cycle time and completeness of the evidence provided to approvers |
+| BigQuery analytics | Time to obtain an answer and agreement with verified SQL |
+| Research and executive briefings | Preparation time and source quality |
 
-- Reduce time spent searching for enterprise knowledge.
-- Improve consistency of policy interpretation.
-- Accelerate commercial and procurement processes.
-- Democratize access to structured analytics.
-- Enable governed employee-driven AI innovation.
+Start with a small employee group and representative tasks, including missing information and restricted-data cases. Use the [knowledge benchmark](../evaluation/enterprise-knowledge-tests.csv) for grounded answers and the [security guide](../security/README.md) for controls that need validation before expanding.
 
-## Target Use Cases
-
-| Department | Use Case | Success Metric |
-|---|---|---|
-| HR | Employee policy assistant | Inquiry resolution time |
-| Sales | Account and proposal preparation | Preparation time |
-| Procurement | Supplier renewal assessment | Review cycle duration |
-| Finance | Conversational analytics | Time to analytical insight |
-| Leadership | Research and executive briefings | Research preparation time |
-| IT | Governed AI workspace | Adoption and policy compliance |
-
-## Illustrative Productivity Model
-
-Assumptions:
-
-- 500 licensed employees.
-- 70 percent active adoption.
-- 15 minutes saved per active employee per day.
-- 220 working days annually.
-- USD 40 loaded hourly employee cost.
-- 50 percent productivity realization.
-
-Estimated annual productivity value: USD 385,000.
-
-Illustrative first-year implementation and
-operating cost: USD 242,000.
-
-Estimated net first-year value: USD 143,000.
-
-Illustrative first-year ROI: 59 percent.
-
-These estimates are hypothetical and have not
-been validated through employee productivity studies.
-
-Productivity value does not necessarily represent
-direct financial savings.
-
-## Adoption Roadmap
-
-### Phase 1: Discovery
-
-Identify priority business use cases,
-enterprise data sources, identity requirements
-and measurable business outcomes.
-
-### Phase 2: Controlled Pilot
-
-Introduce the platform to selected HR,
-Sales, Procurement and Finance employees.
-
-Measure adoption, answer quality and time savings.
-
-### Phase 3: Production Readiness
-
-Establish enterprise identity, access controls,
-security policies, monitoring, support and
-operational ownership.
-
-### Phase 4: Scale
-
-Expand successful use cases across departments,
-optimize licensing and introduce specialized
-integrations where justified.
-
-## Success Criteria
-
-- Sustained active employee adoption.
-- Measurable reduction in task completion time.
-- Reliable enterprise-grounded responses.
-- Appropriate source-system authorization.
-- Predictable operating costs.
-- Governed agent and skill distribution.
-
-## Business Case Validation
-
-Establish baseline measurements before deployment.
-
-Compare pilot outcomes against existing processes.
-
-Use measured results to refine the business case
-before expanding the implementation.
+The project uses synthetic data. It supports a pilot design, while employee adoption, time savings, and business impact require measurement.

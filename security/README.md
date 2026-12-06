@@ -384,85 +384,9 @@ Detailed observability configuration and validation
 are outside the scope of this POC.
 
 
-## Architectural Decisions
+## Production review priorities
 
-### AD-SEC01: Defense in depth
-
-Separate authentication, authorization,
-AI interaction screening, and monitoring.
-
-No individual control provides complete
-enterprise AI security.
-
-### AD-SEC02: Data minimization
-
-Exclude unnecessary restricted information
-from the shared enterprise search index.
-
-### AD-SEC03: Explicit indexed data authorization
-
-Do not assume source Cloud Storage permissions
-are automatically inherited by ingested content.
-
-### AD-SEC04: Source-system authorization
-
-Preserve applicable BigQuery authorization
-during analytical execution.
-
-### AD-SEC05: Governed employee extensibility
-
-Enable agent and skill development while
-maintaining controlled organizational distribution.
-
-### AD-SEC06: Execution-level approval
-
-Use native human approval mechanisms for
-business processes requiring human review.
-
-### AD-SEC07: External agent trust boundaries
-
-Treat independently managed agents as
-separate security and operational boundaries.
-
-### AD-SEC08: Honest authorization validation
-
-Distinguish configured permissions from
-independently verified least-privilege enforcement.
-
-
-### AD-SEC09: Native security integration
-
-Prefer native Model Armor integration for
-supported Gemini Enterprise interactions
-rather than custom screening middleware.
-
-### AD-SEC10: Separate screening policies
-
-Maintain independent input and output screening
-templates to reflect different security risks.
-
-### AD-SEC11: Fail-closed enforcement
-
-Block covered interactions when required
-security screening cannot be performed.
-
-### AD-SEC12: Privacy-conscious observability
-
-Collect operational telemetry while minimizing
-unnecessary retention of sensitive conversational
-content.
-
-### AD-SEC13: Managed instrumentation
-
-Use native Gemini Enterprise instrumentation
-for supported application and agent monitoring.
-
-### AD-SEC14: Explicit security coverage
-
-Distinguish native application security
-from independently managed external agent
-security responsibilities.
-
+Verify indexed and live-source access with distinct employee identities. Test native screening coverage and failure behavior, and document who owns equivalent controls on external agents. Collect enough operational telemetry to investigate failures while limiting retention of sensitive conversation content.
 
 ## References
 

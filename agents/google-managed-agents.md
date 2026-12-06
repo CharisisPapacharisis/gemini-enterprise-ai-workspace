@@ -197,7 +197,7 @@ enterprise retrieval scope.
 
 ## Capability Selection
 
-The [product positioning comparison](../configuration/enterprise-search.md#product-positioning)
+The [enterprise search and notebook comparison](../architecture/managed-rag.md#enterprise-search-and-notebooks)
 explains when to use company-wide retrieval or a curated notebook.
 
 These recommendations describe how Nordic Retail Group could implement each use case.

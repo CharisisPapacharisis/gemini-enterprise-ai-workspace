@@ -25,7 +25,7 @@ During setup, Skills appeared in the employee interface after the administrative
 3. Connect the synthetic corpus using the [data store configuration](data-stores.md).
 4. Run representative [enterprise knowledge tests](../evaluation/enterprise-knowledge-tests.csv) and record actual answers and citations.
 
-Global was selected to prioritize feature availability in this synthetic trial. For a production environment, confirm residency, licensing, identity, and administrative requirements before selecting a location. See the [licensing record](licensing.md) for the trial observations.
+Global was selected to prioritize feature availability in this synthetic trial. For production, confirm residency, identity, and administrative requirements before selecting a location.
 
 ## Initial trial observations
 

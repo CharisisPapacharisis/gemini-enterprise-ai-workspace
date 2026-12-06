@@ -103,7 +103,7 @@ A production implementation requires validation of:
 - Document and source-system authorization.
 - Data residency and encryption requirements.
 - Agent distribution and lifecycle governance.
-- Service quotas and commercial entitlements.
+- Service quotas and capacity requirements.
 - Operational monitoring and support.
 - Agent-specific security boundaries.
 

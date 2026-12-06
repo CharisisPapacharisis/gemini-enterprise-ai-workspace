@@ -20,7 +20,9 @@ The proof of concept uses synthetic data and a privileged trial identity. Direct
 
 The [enterprise knowledge test set](evaluation/enterprise-knowledge-tests.csv) defines 20 cases with expected answers and source IDs. Results have yet to be recorded. Production readiness requires verification with distinct employee identities, realistic workloads, and explicit security and operational acceptance criteria.
 
-## Explore or reproduce the implementation
+## Start here
+
+Read the [reference architecture](architecture/enterprise-reference-architecture.md) for the big picture. Then pick a capability below. If you’re rebuilding the demo, start with platform setup and the CLI reference.
 
 | Guide | What it covers |
 |---|---|
@@ -29,6 +31,6 @@ The [enterprise knowledge test set](evaluation/enterprise-knowledge-tests.csv) d
 | [Agents](agents/README.md), [skills](skills/README.md), and [workflows](workflows/README.md) | Configuration, responsibilities, and source artifacts |
 | [BigQuery integrations](integrations/README.md) | Infrastructure, semantic context, SQL, and interoperability |
 | [Security and governance](security/README.md) | Implemented controls, trust boundaries, and production reference designs |
-| [Commercial model](business-case/commercial-model.md) and [business value](business-case/business-value.md) | Cost drivers, licensing considerations, and value assumptions |
+| [Business value](business-case/business-value.md) | Pilot use cases and measures of success |
 
 Start with the platform setup and the implementation guide for the capability you want to reproduce. Terraform provisions supporting cloud resources. Native agents, skills, workflows, and application settings also require configuration in Gemini Enterprise.

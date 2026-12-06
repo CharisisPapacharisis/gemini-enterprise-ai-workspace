@@ -1,42 +1,7 @@
 
 # Enterprise Workflow Automation
 
-## Overview
-
-The Nordic Retail Group solution uses Gemini Enterprise
-Workflow Builder to implement structured business process
-automation using managed AI capabilities.
-
-Unlike conversational agents, workflows define explicit
-execution sequences, data dependencies, and conditional
-routing between individual steps.
-
-## Workflow Components
-
-| Component | Responsibility |
-|---|---|
-| Trigger | Initiates workflow execution |
-| Gemini Agent | Retrieval, reasoning, and content generation |
-| Variable | Transfers information between steps |
-| JSON Schema | Defines structured output contracts |
-| Condition | Controls execution paths |
-| Filter | Selects matching records |
-| Loop | Iterates over collections |
-| Human Approval | Requires human intervention |
-| Connector Action | Performs operations in external systems |
-
-## Trigger Patterns
-
-Workflow Builder supports manual, scheduled,
-and connector-dependent event triggers.
-
-Manual triggers accept input parameters for
-on-demand business processes.
-
-Scheduled triggers support recurring operations.
-
-Event triggers initiate workflows based on
-supported external system events.
+The [Procurement Analyst](../agents/README.md#nrg-procurement-analyst) delegates work based on the conversation. The supplier renewal workflow puts input fields, validation, branches, and handoffs in the canvas. Workflow routing follows configured conditions. Gemini steps can still return different findings or make calculation errors.
 
 ## Supplier Renewal Workflow
 
@@ -79,103 +44,11 @@ Workflow Builder can pause a run to collect an answer or wait for a review decis
 
 The [workflow manifest](supplier-renewal/configuration.yaml) records the retrieval, assessment, and branching steps. The [review and finalization instructions](supplier-renewal/instructions/) document additional review stages. The manifest does not describe the approval node or its transitions, so verify those in the deployed workflow before reproducing the approval path.
 
-## Structured Data Contracts
+## Structured handoffs
 
-Gemini Agent nodes can produce structured JSON
-rather than exclusively natural-language output.
+The retrieval node is authorized to search the enterprise store and passes its result through the [supplier information schema](supplier-renewal/schemas/supplier-information.json). The assessment node consumes that payload without a second search and returns [structured risk findings](supplier-renewal/schemas/risk-assessment.json). Conditions route incomplete assessments away from renewal recommendations and direct high or critical risk to remediation planning.
 
-The supplier renewal workflow uses JSON schemas
-to define the information exchanged between
-retrieval, assessment, and routing steps.
-
-This enables downstream conditions to reference
-individual fields rather than interpret free text.
-
-Schema-conforming output does not independently
-guarantee factual correctness.
-
-## Separation of Responsibilities
-
-The retrieval node accesses enterprise knowledge
-and produces structured supplier information.
-
-The risk assessment node consumes that information
-without requiring another retrieval operation.
-
-Condition nodes evaluate structured output variables
-and select the applicable execution path.
-
-Specialized report nodes produce recommendations
-appropriate to the assessed supplier risk.
-
-## Orchestration Model
-
-The workflow uses explicitly configured
-execution dependencies and conditional routing.
-
-Individual Gemini Agent nodes remain probabilistic.
-
-Deterministic workflow control should therefore
-be distinguished from deterministic calculations
-or verified factual correctness.
-
-## Knowledge and Tool Configuration
-
-Enterprise data sources are enabled only for nodes
-requiring authoritative business information.
-
-The calculation node operates on upstream
-structured inputs.
-
-This reduces unnecessary retrieval operations
-and establishes clearer node responsibilities.
-
-## Architectural Decisions
-
-### AD-W01: Explicit workflow orchestration
-
-Use configured execution steps for business
-processes that require predictable sequencing.
-
-Use conversational agents for flexible,
-model-driven interactions.
-
-### AD-W02: Structured inter-node communication
-
-Use JSON schemas to define the information
-exchanged between workflow nodes.
-
-This supports explicit variable passing
-and conditional evaluation.
-
-### AD-W03: Separation of retrieval and reasoning
-
-Retrieve authoritative business information
-before performing supplier risk assessment.
-
-Pass structured information between nodes
-rather than repeatedly retrieving the same data.
-
-### AD-W04: Conditional business processing
-
-Route high-risk and critical-risk suppliers
-to remediation planning.
-
-Route low-risk and moderate-risk suppliers
-to a standard renewal review.
-
-### AD-W05: Incomplete information handling
-
-Prevent incomplete assessments from entering
-the normal renewal recommendation path.
-
-### AD-W06: Managed-first implementation
-
-Use native Gemini Enterprise orchestration
-without deploying a separate workflow engine.
-
-Custom tools or code-based agents can extend
-the implementation when required.
+A valid JSON shape does not establish that the facts or score are correct. Verify the source values and assessment before making a renewal decision.
 
 ## References
 

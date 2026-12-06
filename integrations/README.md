@@ -555,59 +555,6 @@ The configuration YAML is a project-specific
 manifest for manual reproduction rather than
 a native Google deployment specification.
 
-## Architectural Decisions
-
-### AD-I01: Structured and unstructured separation
-
-Use document retrieval for enterprise knowledge
-and native SQL execution for structured analytics.
-
-### AD-I02: Managed-first analytical integration
-
-Use native BigQuery Conversational Analytics
-rather than deploying a custom text-to-SQL service.
-
-### AD-I03: Explicit business semantics
-
-Maintain source metadata, calculation rules,
-business terminology, and reference SQL.
-
-### AD-I04: Verified analytical queries
-
-Use verified and parameterized queries for
-important recurring business questions.
-
-### AD-I05: Infrastructure reproducibility
-
-Provision analytical resources and service
-prerequisites through Terraform.
-
-### AD-I06: Direct agent interoperability
-
-Use direct A2A registration for the current POC
-without introducing additional gateway infrastructure.
-
-### AD-I07: Environment-aware integration
-
-Respect enterprise identity prerequisites and
-select supported alternative integration patterns.
-
-### AD-I08: Source-level authorization
-
-Distinguish agent behavior from enforced database
-permissions and source authorization.
-
-### AD-I09: Registration vs orchestration
-
-Treat agent registration, explicit invocation,
-and automatic multi-capability orchestration
-as distinct architectural concerns.
-
-### AD-I10: Explicit policy snapshot management
-
-Distinguish configured analytical thresholds
-from dynamically retrieved enterprise policies.
-
 ## Implementation Resources
 
 - [BigQuery Terraform](bigquery/terraform/)

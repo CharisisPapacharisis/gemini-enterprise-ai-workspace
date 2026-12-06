@@ -94,9 +94,19 @@ single-user synthetic proof of concept.
 
 The current proof of concept excludes the restricted budget from ingestion. That exclusion tests ingestion scope only. A production ACL test would index a test document and verify that it appears only for authorized users. [Google Cloud access-control setup](https://docs.cloud.google.com/gemini/enterprise/docs/identity)
 
-See the [data store configuration](../configuration/data-stores.md) for
-the recorded import settings and the [search guide](../configuration/enterprise-search.md)
-for retrieval review procedures.
+See the [data store configuration](../configuration/data-stores.md) for the recorded import settings.
+
+## Enterprise search and notebooks
+
+The Gemini Enterprise assistant searches connected company sources for questions such as “What is the hotel reimbursement limit in Sweden?” Gemini Notebook for business analyzes a curated collection, such as a set of supplier contracts. Enterprise search freshness depends on the connector and ingestion mode. Notebook analysis uses copies of uploaded or imported sources. [Google Cloud product comparison](https://docs.cloud.google.com/gemini/enterprise/docs/choose-product) · [Notebook source behavior](https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/overview)
+
+The proof of concept uses one-time ingestion for a static corpus. Re-import or refresh when source documents change. Scope full reconciliation carefully because it can remove indexed documents absent from the source set. For sources that change regularly, assess connector synchronization, including deletion and permission updates. For federated sources queried on demand, validate source authorization and latency.
+
+## Testing grounded retrieval
+
+Run the [knowledge test cases](../evaluation/enterprise-knowledge-tests.csv) in fresh Gemini Enterprise chats. Select the enterprise data store and turn off public web grounding where supported. Compare the response with the expected answer and open the citations to verify they support the claim. Record the actual answer, citations, and verdict in the CSV.
+
+The Japan hotel reimbursement question checks how the assistant handles an undocumented policy. A question about the excluded budget checks the indexed corpus boundary. Testing user-specific authorization requires an indexed test document and identities with different permissions, as described above.
 
 ## Scope
 

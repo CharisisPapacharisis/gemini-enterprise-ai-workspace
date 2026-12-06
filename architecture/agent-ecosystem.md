@@ -246,7 +246,7 @@ Enterprise employees enter through the identity layer. Agent interactions can th
 | Layer | Controls |
 |---|---|
 | 1 — Identity | Google Identity or Workforce Identity Federation establishes who is signing in. |
-| 2 — Platform authorization | Application IAM, licensing, and resource permissions determine access to the platform and its resources. |
+| 2 — Platform authorization | Application IAM and resource permissions determine access to the platform and its resources. |
 | 3 — AI interaction security | Model Armor can screen inputs and outputs on supported and configured interaction paths. |
 | 4 — Agent governance | Agent sharing, skill approval, tool permissions, and human-in-the-loop steps govern who can use capabilities and when a workflow needs review. |
 | 5a — Indexed data | Data store IAM and document-level ACLs govern indexed content where supported and configured. |
