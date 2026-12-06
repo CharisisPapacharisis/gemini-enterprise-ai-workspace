@@ -113,6 +113,14 @@ a production-ready enterprise deployment.
 
 ## Detailed Architecture
 
+Start with the design that matches the part of the system you are changing.
+
+- [Agent ecosystem](agent-ecosystem.md) covers agent development options, deployment and authorization.
+- [Managed enterprise retrieval](managed-rag.md) traces document ingestion and query-time retrieval, including document-level access controls.
+- [Skill execution](skill-execution.md) explains how skills are packaged, invoked and versioned.
+
+For examples and configuration, see the component guides below.
+
 - [Agents](../agents/README.md)
 - [Skills](../skills/README.md)
 - [Workflows](../workflows/README.md)
