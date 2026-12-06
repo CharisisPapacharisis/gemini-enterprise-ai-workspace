@@ -195,6 +195,8 @@ The notebook provides a focused procurement
 analysis environment independent of the wider
 enterprise retrieval scope.
 
+**Demo artifact.** The [Supplier Governance presentation](../demo/managed-agents/Supplier%20Governance%20presentation%20-%20Gemini%20Notebook%20export.pdf) is a Gemini Notebook PDF export that illustrates this scenario. The exact generation prompt and settings weren’t recorded.
+
 ## Capability Selection
 
 The [enterprise search and notebook comparison](../architecture/managed-rag.md#enterprise-search-and-notebooks)
