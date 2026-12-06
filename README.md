@@ -2,6 +2,8 @@
 
 An enterprise AI reference implementation for Nordic Retail Group (NRG), a fictional retailer and distributor operating across five European markets. The project shows how employees can find internal knowledge, analyze live business data, and follow governed workflows in Google Cloud Gemini Enterprise.
 
+**Start with the presentation:** [Enterprise AI Workspace Technical Deep Dive (PDF)](presentation/enterprise-ai-workspace-technical-deep-dive.pdf)
+
 ## Solution at a glance
 
 | Business use case | Implementation |
